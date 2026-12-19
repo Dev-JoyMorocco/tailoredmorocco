@@ -1,0 +1,536 @@
+/**
+ * tailoredmorocco — design tokens and component classes (Tailwind v4, CSS-first).
+ *
+ * Source: Stitch project "TAILOREDMOROCCO-EN" (14155820454387448992). Values
+ * are the ones the six screens actually render with (see DESIGN.md).
+ *
+ * Every token is a CSS variable on :root (`@theme static`) and a utility:
+ *   --color-surface-container-low → bg-surface-container-low
+ *   --text-display-xl             → text-display-xl
+ *   --spacing-gutter              → px-gutter, gap-gutter …
+ *
+ * Starter CSS (app.css) lives in the `components` layer, so these utilities
+ * always win over it.
+ */
+
+@import 'tailwindcss';
+
+@theme static {
+  /* ---------------------------------------------------------------- */
+  /* Colors                                                            */
+  /* Tailwind's `stone` scale stays available: the screens use it for  */
+  /* nav/footer greys (stone-400…900).                                 */
+  /* ---------------------------------------------------------------- */
+  --color-primary: #000000;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #1c1b1b;
+  --color-on-primary-container: #858383;
+
+  /* Sun-baked orange: CTAs, overlines, icons, active states. */
+  --color-secondary: #ce7220;
+  --color-on-secondary: #ffffff;
+  --color-secondary-hover: #b4621c;
+  /* Darker clay used by the About/Contact screens for body-size text. */
+  --color-secondary-deep: #934b00;
+  --color-secondary-container: #fd9744;
+  --color-on-secondary-container: #6b3500;
+  --color-secondary-fixed: #ffdcc5;
+  /* Tag background on the tour screen ("Private Revelations"). */
+  --color-secondary-tint: #fde8d7;
+
+  --color-background: #fcf9f5;
+  --color-on-background: #1c1c1a;
+  --color-surface: #fcf9f5;
+  --color-surface-dim: #dcdad6;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #f6f3ef;
+  --color-surface-container: #f0ede9;
+  --color-surface-container-high: #eae8e4;
+  --color-surface-container-highest: #e5e2de;
+  /* Contact form panel. */
+  --color-surface-paper: #f8f7f3;
+  --color-on-surface: #1c1c1a;
+  --color-on-surface-variant: #444748;
+  --color-inverse-surface: #31302e;
+  --color-inverse-on-surface: #f3f0ec;
+  /* About › "Impact & Integrity" band. */
+  --color-ink: #1c1b1a;
+
+  --color-outline: #747878;
+  --color-outline-variant: #c4c7c7;
+
+  --color-error: #ba1a1a;
+  --color-error-container: #ffdad6;
+
+  /* ---------------------------------------------------------------- */
+  /* Fonts                                                             */
+  /* ---------------------------------------------------------------- */
+  --font-headline: 'Noto Serif', ui-serif, Georgia, serif;
+  --font-body: 'Noto Serif', ui-serif, Georgia, serif;
+  --font-label: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Noto Serif', ui-serif, Georgia, serif;
+
+  /* ---------------------------------------------------------------- */
+  /* Type scale (design system) + the tour-hero sizes                  */
+  /* ---------------------------------------------------------------- */
+  --text-display-lg: 4.5rem; /* 72px — tour hero, desktop */
+  --text-display-lg--line-height: 1.1;
+  --text-display-lg--letter-spacing: -0.02em;
+  --text-display-xl: 4rem; /* 64px */
+  --text-display-xl--line-height: 1.1;
+  --text-display-xl--letter-spacing: -0.02em;
+  --text-display-md: 3.5rem; /* 56px — tour hero, tablet */
+  --text-display-md--line-height: 1.15;
+  --text-display-md--letter-spacing: -0.02em;
+  --text-display-sm: 2.5rem; /* 40px — tour hero, phone */
+  --text-display-sm--line-height: 1.15;
+  --text-display-sm--letter-spacing: -0.01em;
+  --text-headline-lg: 2.5rem; /* 40px */
+  --text-headline-lg--line-height: 1.2;
+  --text-headline-md: 2rem; /* 32px */
+  --text-headline-md--line-height: 1.3;
+  --text-headline-sm: 1.5rem; /* 24px */
+  --text-headline-sm--line-height: 1.33;
+  --text-title-lg: 1.25rem; /* 20px */
+  --text-title-lg--line-height: 1.4;
+  --text-body-lg: 1.25rem; /* 20px */
+  --text-body-lg--line-height: 1.6;
+  --text-body-md: 1rem; /* 16px */
+  --text-body-md--line-height: 1.6;
+  --text-label-sm: 0.75rem; /* 12px */
+  --text-label-sm--line-height: 1.4;
+  --text-label-sm--letter-spacing: 0.1em;
+  --text-label-xs: 0.6875rem; /* 11px — nav, form labels */
+  --text-label-xs--line-height: 1.4;
+  --text-label-xs--letter-spacing: 0.15em;
+
+  /* ---------------------------------------------------------------- */
+  /* Spacing (design system) + layout                                  */
+  /* ---------------------------------------------------------------- */
+  --spacing-unit: 4px;
+  --spacing-stack-sm: 12px;
+  --spacing-stack-md: 32px;
+  --spacing-stack-lg: 80px;
+  --spacing-gutter: 24px;
+  --spacing-margin-page: 64px;
+  /* Fixed header height (py-6 + 48px CTA). Pages offset with pt-header. */
+  --spacing-header: 6rem;
+
+  /* ---------------------------------------------------------------- */
+  /* Shape & depth: every corner is square (DESIGN.md › Shape).        */
+  /* ---------------------------------------------------------------- */
+  --radius-*: initial;
+  --radius-full: 9999px;
+  --shadow-ambient: 0 24px 64px rgb(28 28 25 / 0.04);
+  --shadow-glow: 0 24px 64px rgb(206 114 32 / 0.05);
+
+  /* ---------------------------------------------------------------- */
+  /* Motion (see "Motion" at the end of this file)                     */
+  /* ---------------------------------------------------------------- */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    scroll-padding-top: var(--spacing-header);
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-on-surface);
+    font-family: var(--font-body);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  ::selection {
+    background-color: var(--color-secondary-container);
+    color: var(--color-on-secondary-container);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-secondary);
+    outline-offset: 3px;
+  }
+  /* Material Symbols (Google Fonts, loaded in root.tsx). */
+  .icon {
+    font-family: 'Material Symbols Outlined';
+    font-weight: normal;
+    font-style: normal;
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    display: inline-block;
+    white-space: nowrap;
+    direction: ltr;
+    user-select: none;
+    font-variation-settings:
+      'FILL' 0,
+      'wght' 300,
+      'GRAD' 0,
+      'opsz' 24;
+  }
+  .icon-filled {
+    font-variation-settings:
+      'FILL' 1,
+      'wght' 300,
+      'GRAD' 0,
+      'opsz' 24;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Component classes — change a component here, every page follows.    */
+/* ------------------------------------------------------------------ */
+
+/* Page container: the screens use max-w-screen-2xl with 48px sides
+   (24px on phones). */
+@utility container-page {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 96rem;
+  padding-inline: var(--spacing-gutter);
+  @media (width >= 48rem) {
+    padding-inline: 3rem;
+  }
+}
+/* Narrower lane used by About/Contact/Cart (max-w-screen-xl). */
+@utility container-narrow {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 80rem;
+  padding-inline: var(--spacing-gutter);
+  @media (width >= 48rem) {
+    padding-inline: var(--spacing-margin-page);
+  }
+}
+
+/* Overline / metadata: Inter caps, wide tracking. */
+@utility label {
+  font-family: var(--font-label);
+  font-size: var(--text-label-sm);
+  line-height: var(--text-label-sm--line-height);
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+@utility label-sm {
+  font-family: var(--font-label);
+  font-size: var(--text-label-xs);
+  line-height: var(--text-label-xs--line-height);
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+/* Section overline in orange ("The Collections", "Lineage"…). */
+@utility overline {
+  font-family: var(--font-label);
+  font-size: var(--text-label-sm);
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-secondary);
+}
+
+/* Header links. */
+@utility nav-link {
+  font-family: var(--font-label);
+  font-size: 0.875rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-stone-500);
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid transparent;
+  transition: color 200ms;
+  &:hover {
+    color: var(--color-stone-800);
+  }
+  &[aria-current='page'] {
+    color: var(--color-stone-900);
+    border-bottom-color: var(--color-stone-800);
+  }
+}
+/* Footer links. */
+@utility footer-link {
+  font-family: var(--font-label);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-stone-600);
+  text-underline-offset: 4px;
+  text-decoration-color: var(--color-stone-400);
+  &:hover {
+    text-decoration-line: underline;
+  }
+}
+
+/* Buttons: square, Inter caps. */
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-family: var(--font-label);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 1rem 2rem;
+  transition:
+    opacity 200ms,
+    background-color 200ms,
+    color 200ms,
+    border-color 200ms,
+    transform 200ms var(--ease-editorial);
+  &:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+}
+@utility btn-primary {
+  background-color: var(--color-secondary);
+  color: var(--color-on-secondary);
+  &:hover:not(:disabled) {
+    background-color: var(--color-secondary-hover);
+  }
+}
+@utility btn-dark {
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  &:hover:not(:disabled) {
+    background-color: var(--color-stone-800);
+  }
+}
+@utility btn-light {
+  background-color: #fff;
+  color: var(--color-stone-900);
+  &:hover:not(:disabled) {
+    background-color: var(--color-stone-100);
+  }
+}
+@utility btn-ghost-light {
+  border: 1px solid rgb(255 255 255 / 0.3);
+  color: #fff;
+  backdrop-filter: blur(4px);
+  &:hover {
+    background-color: rgb(255 255 255 / 0.1);
+  }
+}
+@utility btn-outline {
+  border: 1px solid var(--color-outline);
+  color: var(--color-on-surface);
+  &:hover {
+    border-color: var(--color-secondary);
+    color: var(--color-secondary);
+  }
+}
+/* Text link with an underline ("View All Journeys", "Explore the Desert"). */
+@utility link-underline {
+  font-family: var(--font-label);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid currentColor;
+  transition:
+    color 200ms,
+    border-color 200ms;
+  &:hover {
+    color: var(--color-secondary);
+  }
+}
+
+/* Form fields: no fill, bottom border only, orange on focus. */
+@utility field-label {
+  display: block;
+  margin-bottom: 0.75rem;
+  font-family: var(--font-label);
+  font-size: var(--text-label-xs);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-stone-900);
+}
+@utility field {
+  width: 100%;
+  appearance: none;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--color-stone-300);
+  border-radius: 0;
+  padding: 0.5rem 0;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--color-on-surface);
+  transition: border-color 200ms;
+  &::placeholder {
+    color: var(--color-stone-400);
+  }
+  &:focus {
+    outline: none;
+    border-bottom-color: var(--color-secondary);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Motion — edit the variables to change speed and distance site-wide.   */
+/* Scroll reveals are driven by components/Motion.tsx (`data-reveal`).   */
+/* Nothing here runs for visitors who prefer reduced motion.             */
+/* ------------------------------------------------------------------ */
+
+@layer base {
+  :root {
+    --motion-ease: var(--ease-editorial);
+    --motion-reveal-duration: 900ms;
+    --motion-reveal-distance: 28px;
+    --motion-stagger: 90ms;
+    --motion-hero-zoom: 1.06;
+    --motion-hero-duration: 2400ms;
+    --motion-accordion-duration: 400ms;
+  }
+
+  @media screen and (prefers-reduced-motion: no-preference) {
+    html.lenis,
+    html.lenis body {
+      height: auto;
+    }
+    [tabindex='-1']:focus {
+      outline: none;
+    }
+    [data-reveal-state='hidden'] {
+      opacity: 0;
+    }
+    [data-reveal-state='visible'] {
+      animation: reveal-up var(--motion-reveal-duration) var(--motion-ease)
+        calc(var(--reveal-step, 0) * var(--motion-stagger)) backwards;
+    }
+    [data-reveal='image'][data-reveal-state='visible'] {
+      animation-name: reveal-image;
+    }
+  }
+}
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(var(--motion-reveal-distance));
+  }
+}
+
+@keyframes reveal-image {
+  from {
+    opacity: 0;
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes hero-zoom {
+  from {
+    transform: scale(var(--motion-hero-zoom));
+  }
+}
+
+/* Hero photo slowly settles into place (parent needs overflow-hidden). */
+@utility hero-zoom {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    animation: hero-zoom var(--motion-hero-duration) var(--motion-ease);
+  }
+}
+
+/* Hero content: direct children fade up one after another on load. */
+@utility hero-stagger {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    & > * {
+      animation: reveal-up var(--motion-reveal-duration) var(--motion-ease)
+        backwards;
+    }
+    & > :nth-child(2) {
+      animation-delay: var(--motion-stagger);
+    }
+    & > :nth-child(3) {
+      animation-delay: calc(var(--motion-stagger) * 2);
+    }
+    & > :nth-child(n + 4) {
+      animation-delay: calc(var(--motion-stagger) * 3);
+    }
+  }
+}
+
+/* <details> opens and closes smoothly where supported. */
+@utility accordion {
+  & summary {
+    list-style: none;
+    cursor: pointer;
+  }
+  & summary::-webkit-details-marker {
+    display: none;
+  }
+  & .accordion-icon {
+    transition: transform 300ms var(--ease-editorial);
+  }
+  &[open] .accordion-icon {
+    transform: rotate(180deg);
+  }
+  @media screen and (prefers-reduced-motion: no-preference) {
+    @supports (interpolate-size: allow-keywords) {
+      interpolate-size: allow-keywords;
+      &::details-content {
+        block-size: 0;
+        overflow: clip;
+        transition:
+          block-size var(--motion-accordion-duration) var(--motion-ease),
+          content-visibility var(--motion-accordion-duration) allow-discrete;
+      }
+      &[open]::details-content {
+        block-size: auto;
+      }
+    }
+  }
+}
+
+/* Rich text from Shopify (descriptions, pages, policies, itinerary). */
+@utility prose-editorial {
+  font-family: var(--font-body);
+  color: var(--color-on-surface-variant);
+  line-height: 1.7;
+  & > * + * {
+    margin-top: 1em;
+  }
+  & h2,
+  & h3,
+  & h4 {
+    font-family: var(--font-headline);
+    color: var(--color-on-surface);
+    line-height: 1.3;
+    margin-top: 1.6em;
+  }
+  & h2 {
+    font-size: var(--text-headline-md);
+  }
+  & h3 {
+    font-size: var(--text-headline-sm);
+  }
+  & ul {
+    list-style: disc;
+    padding-left: 1.25rem;
+  }
+  & ol {
+    list-style: decimal;
+    padding-left: 1.25rem;
+  }
+  & a {
+    color: var(--color-secondary);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  & strong {
+    color: var(--color-on-surface);
+  }
+}

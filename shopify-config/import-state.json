@@ -1,0 +1,486 @@
+{
+  "definitions": {
+    "camp_type": "gid://shopify/MetaobjectDefinition/70533316939",
+    "trip_faqs": "gid://shopify/MetaobjectDefinition/70533349707",
+    "tour_location": "gid://shopify/MetaobjectDefinition/70533382475",
+    "tour_meal": "gid://shopify/MetaobjectDefinition/70533415243",
+    "itinerary_type": "gid://shopify/MetaobjectDefinition/70533448011",
+    "accommodation_type": "gid://shopify/MetaobjectDefinition/70533480779",
+    "room_type": "gid://shopify/MetaobjectDefinition/70533513547",
+    "included": "gid://shopify/MetaobjectDefinition/70533546315",
+    "not_included": "gid://shopify/MetaobjectDefinition/70533579083",
+    "accommodation": "gid://shopify/MetaobjectDefinition/70533611851",
+    "itinerary_details": "gid://shopify/MetaobjectDefinition/70533710155",
+    "tour_itinerary": "gid://shopify/MetaobjectDefinition/70533742923",
+    "trip_faqs_profile": "gid://shopify/MetaobjectDefinition/70533808459"
+  },
+  "metafieldDefinitions": {
+    "PRODUCT:details.base_price": "gid://shopify/MetafieldDefinition/912014344523",
+    "PRODUCT:details.included": "gid://shopify/MetafieldDefinition/912014377291",
+    "PRODUCT:details.highlights": "gid://shopify/MetafieldDefinition/912014410059",
+    "PRODUCT:description.Highlights": "gid://shopify/MetafieldDefinition/912014442827",
+    "PRODUCT:details.base_price_person": "gid://shopify/MetafieldDefinition/912014475595",
+    "PRODUCT:description.Price_Table": "gid://shopify/MetafieldDefinition/912015098187",
+    "PRODUCT:details.compare_at_base_price": "gid://shopify/MetafieldDefinition/912015130955",
+    "PRODUCT:booking.hosting": "gid://shopify/MetafieldDefinition/912015163723",
+    "PRODUCT:details.regimen": "gid://shopify/MetafieldDefinition/912015196491",
+    "PRODUCT:description.Itinerary": "gid://shopify/MetafieldDefinition/912015229259",
+    "PRODUCT:details.itinerary": "gid://shopify/MetafieldDefinition/912015262027",
+    "PRODUCT:details.to_": "gid://shopify/MetafieldDefinition/912015294795",
+    "PRODUCT:details.from": "gid://shopify/MetafieldDefinition/912015327563",
+    "PRODUCT:details.duration": "gid://shopify/MetafieldDefinition/912015360331",
+    "PRODUCT:description.Things_to_know": "gid://shopify/MetafieldDefinition/912015393099",
+    "PRODUCT:description.Included": "gid://shopify/MetafieldDefinition/912015425867",
+    "PRODUCT:description.Map": "gid://shopify/MetafieldDefinition/912015458635",
+    "PRODUCT:description.Not_Included": "gid://shopify/MetafieldDefinition/912015491403",
+    "PRODUCT:description.traveler_photos": "gid://shopify/MetafieldDefinition/912015524171",
+    "PRODUCT:custom.faqs": "gid://shopify/MetafieldDefinition/912015556939",
+    "PRODUCT:description.display_price_table": "gid://shopify/MetafieldDefinition/912015589707",
+    "PRODUCT:details.not_included": "gid://shopify/MetafieldDefinition/912015622475",
+    "PRODUCT:details.hours_available": "gid://shopify/MetafieldDefinition/912015655243",
+    "PRODUCT:details.inclusions": "gid://shopify/MetafieldDefinition/912015688011",
+    "COLLECTION:title.hone": "gid://shopify/MetafieldDefinition/912015720779"
+  },
+  "files": {
+    "gid://shopify/MediaImage/78310925435270": "gid://shopify/MediaImage/76757472280907",
+    "gid://shopify/MediaImage/78310925468038": "gid://shopify/MediaImage/76757472313675",
+    "gid://shopify/MediaImage/78310925500806": "gid://shopify/MediaImage/76757472346443",
+    "gid://shopify/MediaImage/78310925533574": "gid://shopify/MediaImage/76757472379211",
+    "gid://shopify/MediaImage/78310925566342": "gid://shopify/MediaImage/76757472411979",
+    "gid://shopify/MediaImage/78310925599110": "gid://shopify/MediaImage/76757472444747",
+    "gid://shopify/MediaImage/78310925631878": "gid://shopify/MediaImage/76757472477515",
+    "gid://shopify/MediaImage/78310925664646": "gid://shopify/MediaImage/76757472510283",
+    "gid://shopify/MediaImage/78310925697414": "gid://shopify/MediaImage/76757472543051",
+    "gid://shopify/MediaImage/78310925730182": "gid://shopify/MediaImage/76757472575819",
+    "gid://shopify/MediaImage/78310925762950": "gid://shopify/MediaImage/76757472608587",
+    "gid://shopify/MediaImage/78310925795718": "gid://shopify/MediaImage/76757472641355",
+    "gid://shopify/MediaImage/78310925828486": "gid://shopify/MediaImage/76757472674123",
+    "gid://shopify/MediaImage/78310925861254": "gid://shopify/MediaImage/76757472706891",
+    "gid://shopify/MediaImage/78310925894022": "gid://shopify/MediaImage/76757472739659",
+    "gid://shopify/MediaImage/78310925926790": "gid://shopify/MediaImage/76757472772427",
+    "gid://shopify/MediaImage/78310925959558": "gid://shopify/MediaImage/76757472805195",
+    "gid://shopify/MediaImage/78310925992326": "gid://shopify/MediaImage/76757472837963",
+    "gid://shopify/MediaImage/78310926025094": "gid://shopify/MediaImage/76757472870731",
+    "gid://shopify/MediaImage/78310926057862": "gid://shopify/MediaImage/76757472903499",
+    "gid://shopify/MediaImage/78310926221702": "gid://shopify/MediaImage/76757474836811",
+    "gid://shopify/MediaImage/78310926254470": "gid://shopify/MediaImage/76757474869579",
+    "gid://shopify/MediaImage/78310926287238": "gid://shopify/MediaImage/76757474902347",
+    "gid://shopify/MediaImage/78310926320006": "gid://shopify/MediaImage/76757474935115",
+    "gid://shopify/MediaImage/78310926352774": "gid://shopify/MediaImage/76757474967883",
+    "gid://shopify/MediaImage/78310926385542": "gid://shopify/MediaImage/76757475000651",
+    "gid://shopify/MediaImage/78310926418310": "gid://shopify/MediaImage/76757475033419",
+    "gid://shopify/MediaImage/78310926451078": "gid://shopify/MediaImage/76757475066187",
+    "gid://shopify/MediaImage/78310926483846": "gid://shopify/MediaImage/76757475098955",
+    "gid://shopify/MediaImage/78310926516614": "gid://shopify/MediaImage/76757475131723",
+    "gid://shopify/MediaImage/78310926549382": "gid://shopify/MediaImage/76757475164491",
+    "gid://shopify/MediaImage/78310926582150": "gid://shopify/MediaImage/76757475197259",
+    "gid://shopify/MediaImage/78310926614918": "gid://shopify/MediaImage/76757475230027",
+    "gid://shopify/MediaImage/78310926647686": "gid://shopify/MediaImage/76757475262795"
+  },
+  "metaobjects": {
+    "gid://shopify/Metaobject/2034610798982": "gid://shopify/Metaobject/935019708747",
+    "gid://shopify/Metaobject/2034611421574": "gid://shopify/Metaobject/935019741515",
+    "gid://shopify/Metaobject/2034613289350": "gid://shopify/Metaobject/935019872587",
+    "gid://shopify/Metaobject/2034614010246": "gid://shopify/Metaobject/935019938123",
+    "gid://shopify/Metaobject/2034614043014": "gid://shopify/Metaobject/935019970891",
+    "gid://shopify/Metaobject/2034614141318": "gid://shopify/Metaobject/935020003659",
+    "gid://shopify/Metaobject/2034614698374": "gid://shopify/Metaobject/935020101963",
+    "gid://shopify/Metaobject/2034616074630": "gid://shopify/Metaobject/935020200267",
+    "gid://shopify/Metaobject/2034616435078": "gid://shopify/Metaobject/935020298571",
+    "gid://shopify/Metaobject/2034616500614": "gid://shopify/Metaobject/935020331339",
+    "gid://shopify/Metaobject/2034617287046": "gid://shopify/Metaobject/935020396875",
+    "gid://shopify/Metaobject/2034617713030": "gid://shopify/Metaobject/935020429643",
+    "gid://shopify/Metaobject/2034617745798": "gid://shopify/Metaobject/935020462411",
+    "gid://shopify/Metaobject/2034617844102": "gid://shopify/Metaobject/935020495179",
+    "gid://shopify/Metaobject/2034617876870": "gid://shopify/Metaobject/935020560715",
+    "gid://shopify/Metaobject/2034617942406": "gid://shopify/Metaobject/935020626251",
+    "gid://shopify/Metaobject/2034618073478": "gid://shopify/Metaobject/935020691787",
+    "gid://shopify/Metaobject/2034619646342": "gid://shopify/Metaobject/935020822859",
+    "gid://shopify/Metaobject/2034621514118": "gid://shopify/Metaobject/935020888395",
+    "gid://shopify/Metaobject/2034622136710": "gid://shopify/Metaobject/935020986699",
+    "gid://shopify/Metaobject/2034622235014": "gid://shopify/Metaobject/935021019467",
+    "gid://shopify/Metaobject/2034622398854": "gid://shopify/Metaobject/935021085003",
+    "gid://shopify/Metaobject/2034622890374": "gid://shopify/Metaobject/935021117771",
+    "gid://shopify/Metaobject/2034623283590": "gid://shopify/Metaobject/935021150539",
+    "gid://shopify/Metaobject/2034623545734": "gid://shopify/Metaobject/935021183307",
+    "gid://shopify/Metaobject/2034624135558": "gid://shopify/Metaobject/935021216075",
+    "gid://shopify/Metaobject/2034624201094": "gid://shopify/Metaobject/935021248843",
+    "gid://shopify/Metaobject/2034624463238": "gid://shopify/Metaobject/935021281611",
+    "gid://shopify/Metaobject/2034625347974": "gid://shopify/Metaobject/935021347147",
+    "gid://shopify/Metaobject/2034625577350": "gid://shopify/Metaobject/935021379915",
+    "gid://shopify/Metaobject/2034625806726": "gid://shopify/Metaobject/935021445451",
+    "gid://shopify/Metaobject/2034626494854": "gid://shopify/Metaobject/935021478219",
+    "gid://shopify/Metaobject/2034628198790": "gid://shopify/Metaobject/935021510987",
+    "gid://shopify/Metaobject/2034629869958": "gid://shopify/Metaobject/935021543755",
+    "gid://shopify/Metaobject/2034631704966": "gid://shopify/Metaobject/935021576523",
+    "gid://shopify/Metaobject/2034633933190": "gid://shopify/Metaobject/935021642059",
+    "gid://shopify/Metaobject/2034635506054": "gid://shopify/Metaobject/935021674827",
+    "gid://shopify/Metaobject/2034635899270": "gid://shopify/Metaobject/935021707595",
+    "gid://shopify/Metaobject/2034635964806": "gid://shopify/Metaobject/935021773131",
+    "gid://shopify/Metaobject/2034636063110": "gid://shopify/Metaobject/935021838667",
+    "gid://shopify/Metaobject/2034636161414": "gid://shopify/Metaobject/935021871435",
+    "gid://shopify/Metaobject/2034636259718": "gid://shopify/Metaobject/935021904203",
+    "gid://shopify/Metaobject/2034636358022": "gid://shopify/Metaobject/935021936971",
+    "gid://shopify/Metaobject/2034636423558": "gid://shopify/Metaobject/935022002507",
+    "gid://shopify/Metaobject/2034636456326": "gid://shopify/Metaobject/935022035275",
+    "gid://shopify/Metaobject/2034636652934": "gid://shopify/Metaobject/935022100811",
+    "gid://shopify/Metaobject/2034638258566": "gid://shopify/Metaobject/935022133579",
+    "gid://shopify/Metaobject/2034640028038": "gid://shopify/Metaobject/935022166347",
+    "gid://shopify/Metaobject/2034641961350": "gid://shopify/Metaobject/935022199115",
+    "gid://shopify/Metaobject/2034644287878": "gid://shopify/Metaobject/935022231883",
+    "gid://shopify/Metaobject/2034645598598": "gid://shopify/Metaobject/935022264651",
+    "gid://shopify/Metaobject/2034645664134": "gid://shopify/Metaobject/935022297419",
+    "gid://shopify/Metaobject/2034645696902": "gid://shopify/Metaobject/935022362955",
+    "gid://shopify/Metaobject/2034646614406": "gid://shopify/Metaobject/935022428491",
+    "gid://shopify/Metaobject/2034646745478": "gid://shopify/Metaobject/935022461259",
+    "gid://shopify/Metaobject/2034646909318": "gid://shopify/Metaobject/935022494027",
+    "gid://shopify/Metaobject/2034646974854": "gid://shopify/Metaobject/935022592331",
+    "gid://shopify/Metaobject/2034647007622": "gid://shopify/Metaobject/935022657867",
+    "gid://shopify/Metaobject/2034647040390": "gid://shopify/Metaobject/935022690635",
+    "gid://shopify/Metaobject/2034647073158": "gid://shopify/Metaobject/935022723403",
+    "gid://shopify/Metaobject/2034647171462": "gid://shopify/Metaobject/935022788939",
+    "gid://shopify/Metaobject/2034647269766": "gid://shopify/Metaobject/935022854475",
+    "gid://shopify/Metaobject/2034647302534": "gid://shopify/Metaobject/935022887243",
+    "gid://shopify/Metaobject/2034647335302": "gid://shopify/Metaobject/935022920011",
+    "gid://shopify/Metaobject/2034647564678": "gid://shopify/Metaobject/935022952779",
+    "gid://shopify/Metaobject/2034647662982": "gid://shopify/Metaobject/935022985547",
+    "gid://shopify/Metaobject/2034647695750": "gid://shopify/Metaobject/935023018315",
+    "gid://shopify/Metaobject/2034647728518": "gid://shopify/Metaobject/935023051083",
+    "gid://shopify/Metaobject/2034647761286": "gid://shopify/Metaobject/935023116619",
+    "gid://shopify/Metaobject/2034647892358": "gid://shopify/Metaobject/935023182155",
+    "gid://shopify/Metaobject/2034647925126": "gid://shopify/Metaobject/935023214923",
+    "gid://shopify/Metaobject/2034647990662": "gid://shopify/Metaobject/935023280459",
+    "gid://shopify/Metaobject/2034648056198": "gid://shopify/Metaobject/935023313227",
+    "gid://shopify/Metaobject/2034648121734": "gid://shopify/Metaobject/935023345995",
+    "gid://shopify/Metaobject/2034648252806": "gid://shopify/Metaobject/935023411531",
+    "gid://shopify/Metaobject/2034648383878": "gid://shopify/Metaobject/935023444299",
+    "gid://shopify/Metaobject/2034648580486": "gid://shopify/Metaobject/935023477067",
+    "gid://shopify/Metaobject/2034648809862": "gid://shopify/Metaobject/935023509835",
+    "gid://shopify/Metaobject/2034649006470": "gid://shopify/Metaobject/935023575371",
+    "gid://shopify/Metaobject/2034649235846": "gid://shopify/Metaobject/935023706443",
+    "gid://shopify/Metaobject/2034649432454": "gid://shopify/Metaobject/935023804747",
+    "gid://shopify/Metaobject/2034649694598": "gid://shopify/Metaobject/935023870283",
+    "gid://shopify/Metaobject/2034649891206": "gid://shopify/Metaobject/935023903051",
+    "gid://shopify/Metaobject/2034650087814": "gid://shopify/Metaobject/935024066891",
+    "gid://shopify/Metaobject/2034650284422": "gid://shopify/Metaobject/935024099659",
+    "gid://shopify/Metaobject/2034650481030": "gid://shopify/Metaobject/935024165195",
+    "gid://shopify/Metaobject/2034650677638": "gid://shopify/Metaobject/935024197963",
+    "gid://shopify/Metaobject/2034650907014": "gid://shopify/Metaobject/935024263499",
+    "gid://shopify/Metaobject/2034651169158": "gid://shopify/Metaobject/935024296267",
+    "gid://shopify/Metaobject/2034651332998": "gid://shopify/Metaobject/935024329035",
+    "gid://shopify/Metaobject/2034651562374": "gid://shopify/Metaobject/935024394571",
+    "gid://shopify/Metaobject/2034651726214": "gid://shopify/Metaobject/935024427339",
+    "gid://shopify/Metaobject/2034651988358": "gid://shopify/Metaobject/935024525643",
+    "gid://shopify/Metaobject/2034652348806": "gid://shopify/Metaobject/935024656715",
+    "gid://shopify/Metaobject/2034652610950": "gid://shopify/Metaobject/935024755019",
+    "gid://shopify/Metaobject/2034652873094": "gid://shopify/Metaobject/935024787787",
+    "gid://shopify/Metaobject/2034653102470": "gid://shopify/Metaobject/935024820555",
+    "gid://shopify/Metaobject/2034653299078": "gid://shopify/Metaobject/935024853323",
+    "gid://shopify/Metaobject/2034653495686": "gid://shopify/Metaobject/935024886091",
+    "gid://shopify/Metaobject/2034653692294": "gid://shopify/Metaobject/935024951627",
+    "gid://shopify/Metaobject/2034654019974": "gid://shopify/Metaobject/935024984395",
+    "gid://shopify/Metaobject/2034654249350": "gid://shopify/Metaobject/935025049931",
+    "gid://shopify/Metaobject/2034654478726": "gid://shopify/Metaobject/935025082699",
+    "gid://shopify/Metaobject/2034654642566": "gid://shopify/Metaobject/935025148235",
+    "gid://shopify/Metaobject/2034655134086": "gid://shopify/Metaobject/935025246539",
+    "gid://shopify/Metaobject/2034656018822": "gid://shopify/Metaobject/935025312075",
+    "gid://shopify/Metaobject/2034656051590": "gid://shopify/Metaobject/935025475915",
+    "gid://shopify/Metaobject/2034656117126": "gid://shopify/Metaobject/935025508683",
+    "gid://shopify/Metaobject/2034656149894": "gid://shopify/Metaobject/935025574219",
+    "gid://shopify/Metaobject/2034656215430": "gid://shopify/Metaobject/935025606987",
+    "gid://shopify/Metaobject/2034656248198": "gid://shopify/Metaobject/935025639755",
+    "gid://shopify/Metaobject/2034656313734": "gid://shopify/Metaobject/935025705291",
+    "gid://shopify/Metaobject/2034656346502": "gid://shopify/Metaobject/935025738059",
+    "gid://shopify/Metaobject/2034656444806": "gid://shopify/Metaobject/935025770827",
+    "gid://shopify/Metaobject/2034656477574": "gid://shopify/Metaobject/935025803595",
+    "gid://shopify/Metaobject/2034656510342": "gid://shopify/Metaobject/935025836363",
+    "gid://shopify/Metaobject/2034656608646": "gid://shopify/Metaobject/935025869131",
+    "gid://shopify/Metaobject/2034656641414": "gid://shopify/Metaobject/935025901899",
+    "gid://shopify/Metaobject/2034656674182": "gid://shopify/Metaobject/935025967435",
+    "gid://shopify/Metaobject/2034656739718": "gid://shopify/Metaobject/935026032971",
+    "gid://shopify/Metaobject/2034656772486": "gid://shopify/Metaobject/935026098507",
+    "gid://shopify/Metaobject/2034656838022": "gid://shopify/Metaobject/935026229579",
+    "gid://shopify/Metaobject/2034656870790": "gid://shopify/Metaobject/935026393419",
+    "gid://shopify/Metaobject/2034656936326": "gid://shopify/Metaobject/935026491723",
+    "gid://shopify/Metaobject/2034656969094": "gid://shopify/Metaobject/935026524491",
+    "gid://shopify/Metaobject/2034657001862": "gid://shopify/Metaobject/935026590027",
+    "gid://shopify/Metaobject/2034657100166": "gid://shopify/Metaobject/935026655563",
+    "gid://shopify/Metaobject/2034657132934": "gid://shopify/Metaobject/935026721099",
+    "gid://shopify/Metaobject/2034657231238": "gid://shopify/Metaobject/935026753867",
+    "gid://shopify/Metaobject/2034657296774": "gid://shopify/Metaobject/935026852171",
+    "gid://shopify/Metaobject/2034657329542": "gid://shopify/Metaobject/935026917707",
+    "gid://shopify/Metaobject/2034657362310": "gid://shopify/Metaobject/935026983243",
+    "gid://shopify/Metaobject/2034657395078": "gid://shopify/Metaobject/935027016011",
+    "gid://shopify/Metaobject/2034657493382": "gid://shopify/Metaobject/935027048779",
+    "gid://shopify/Metaobject/2034657526150": "gid://shopify/Metaobject/935027081547",
+    "gid://shopify/Metaobject/2034657591686": "gid://shopify/Metaobject/935027114315",
+    "gid://shopify/Metaobject/2034657657222": "gid://shopify/Metaobject/935027179851",
+    "gid://shopify/Metaobject/2034657689990": "gid://shopify/Metaobject/935027278155",
+    "gid://shopify/Metaobject/2034657722758": "gid://shopify/Metaobject/935027310923",
+    "gid://shopify/Metaobject/2034657788294": "gid://shopify/Metaobject/935027376459",
+    "gid://shopify/Metaobject/2034657821062": "gid://shopify/Metaobject/935027409227",
+    "gid://shopify/Metaobject/2034657984902": "gid://shopify/Metaobject/935027474763",
+    "gid://shopify/Metaobject/2034658050438": "gid://shopify/Metaobject/935027507531",
+    "gid://shopify/Metaobject/2034658148742": "gid://shopify/Metaobject/935027605835",
+    "gid://shopify/Metaobject/2034658181510": "gid://shopify/Metaobject/935027638603",
+    "gid://shopify/Metaobject/2034658214278": "gid://shopify/Metaobject/935027671371",
+    "gid://shopify/Metaobject/2034658247046": "gid://shopify/Metaobject/935027704139",
+    "gid://shopify/Metaobject/2034658312582": "gid://shopify/Metaobject/935027736907",
+    "gid://shopify/Metaobject/2034658345350": "gid://shopify/Metaobject/935027769675",
+    "gid://shopify/Metaobject/2034658378118": "gid://shopify/Metaobject/935027835211",
+    "gid://shopify/Metaobject/2034658410886": "gid://shopify/Metaobject/935027900747",
+    "gid://shopify/Metaobject/2034658443654": "gid://shopify/Metaobject/935027933515",
+    "gid://shopify/Metaobject/2034658476422": "gid://shopify/Metaobject/935027999051",
+    "gid://shopify/Metaobject/2034658509190": "gid://shopify/Metaobject/935028031819",
+    "gid://shopify/Metaobject/2034658607494": "gid://shopify/Metaobject/935028064587",
+    "gid://shopify/Metaobject/2034658640262": "gid://shopify/Metaobject/935028097355",
+    "gid://shopify/Metaobject/2034658673030": "gid://shopify/Metaobject/935028130123",
+    "gid://shopify/Metaobject/2034658771334": "gid://shopify/Metaobject/935028162891",
+    "gid://shopify/Metaobject/2034658836870": "gid://shopify/Metaobject/935028261195",
+    "gid://shopify/Metaobject/2034658869638": "gid://shopify/Metaobject/935028293963",
+    "gid://shopify/Metaobject/2034658902406": "gid://shopify/Metaobject/935028326731",
+    "gid://shopify/Metaobject/2034658935174": "gid://shopify/Metaobject/935028359499",
+    "gid://shopify/Metaobject/2034658967942": "gid://shopify/Metaobject/935028457803",
+    "gid://shopify/Metaobject/2034659000710": "gid://shopify/Metaobject/935028490571",
+    "gid://shopify/Metaobject/2034659066246": "gid://shopify/Metaobject/935028523339",
+    "gid://shopify/Metaobject/2034659131782": "gid://shopify/Metaobject/935028556107",
+    "gid://shopify/Metaobject/2034659164550": "gid://shopify/Metaobject/935028621643",
+    "gid://shopify/Metaobject/2034659197318": "gid://shopify/Metaobject/935028654411",
+    "gid://shopify/Metaobject/2034659230086": "gid://shopify/Metaobject/935028687179",
+    "gid://shopify/Metaobject/2034659262854": "gid://shopify/Metaobject/935028719947",
+    "gid://shopify/Metaobject/2034659328390": "gid://shopify/Metaobject/935028752715",
+    "gid://shopify/Metaobject/2034659393926": "gid://shopify/Metaobject/935028818251",
+    "gid://shopify/Metaobject/2034659557766": "gid://shopify/Metaobject/935028883787",
+    "gid://shopify/Metaobject/2034659623302": "gid://shopify/Metaobject/935028949323",
+    "gid://shopify/Metaobject/2034659688838": "gid://shopify/Metaobject/935029014859",
+    "gid://shopify/Metaobject/2034659787142": "gid://shopify/Metaobject/935029047627",
+    "gid://shopify/Metaobject/2034659819910": "gid://shopify/Metaobject/935029080395",
+    "gid://shopify/Metaobject/2034659852678": "gid://shopify/Metaobject/935029145931",
+    "gid://shopify/Metaobject/2034659950982": "gid://shopify/Metaobject/935029244235",
+    "gid://shopify/Metaobject/2034660082054": "gid://shopify/Metaobject/935029309771",
+    "gid://shopify/Metaobject/2034660180358": "gid://shopify/Metaobject/935029342539",
+    "gid://shopify/Metaobject/2034660245894": "gid://shopify/Metaobject/935029375307",
+    "gid://shopify/Metaobject/2034660344198": "gid://shopify/Metaobject/935029408075",
+    "gid://shopify/Metaobject/2034660376966": "gid://shopify/Metaobject/935029440843",
+    "gid://shopify/Metaobject/2034660442502": "gid://shopify/Metaobject/935029506379",
+    "gid://shopify/Metaobject/2034660475270": "gid://shopify/Metaobject/935029539147",
+    "gid://shopify/Metaobject/2034660573574": "gid://shopify/Metaobject/935029604683",
+    "gid://shopify/Metaobject/2034660639110": "gid://shopify/Metaobject/935029670219",
+    "gid://shopify/Metaobject/2034660737414": "gid://shopify/Metaobject/935029702987",
+    "gid://shopify/Metaobject/2034660901254": "gid://shopify/Metaobject/935029735755",
+    "gid://shopify/Metaobject/2034661196166": "gid://shopify/Metaobject/935029768523",
+    "gid://shopify/Metaobject/2034670993798": "gid://shopify/Metaobject/935029866827",
+    "gid://shopify/Metaobject/2034671059334": "gid://shopify/Metaobject/935029899595",
+    "gid://shopify/Metaobject/2034671092102": "gid://shopify/Metaobject/935029965131",
+    "gid://shopify/Metaobject/2034671124870": "gid://shopify/Metaobject/935030030667",
+    "gid://shopify/Metaobject/2034671223174": "gid://shopify/Metaobject/935030063435",
+    "gid://shopify/Metaobject/2034671288710": "gid://shopify/Metaobject/935030096203",
+    "gid://shopify/Metaobject/2034671387014": "gid://shopify/Metaobject/935030161739",
+    "gid://shopify/Metaobject/2034671452550": "gid://shopify/Metaobject/935030260043",
+    "gid://shopify/Metaobject/2034671518086": "gid://shopify/Metaobject/935030292811",
+    "gid://shopify/Metaobject/2034671583622": "gid://shopify/Metaobject/935030358347",
+    "gid://shopify/Metaobject/2034671780230": "gid://shopify/Metaobject/935030456651",
+    "gid://shopify/Metaobject/2034671845766": "gid://shopify/Metaobject/935030522187",
+    "gid://shopify/Metaobject/2034671878534": "gid://shopify/Metaobject/935030620491",
+    "gid://shopify/Metaobject/2034671911302": "gid://shopify/Metaobject/935030751563",
+    "gid://shopify/Metaobject/2034671944070": "gid://shopify/Metaobject/935030784331",
+    "gid://shopify/Metaobject/2034671976838": "gid://shopify/Metaobject/935030882635",
+    "gid://shopify/Metaobject/2034672009606": "gid://shopify/Metaobject/935030980939",
+    "gid://shopify/Metaobject/2034672075142": "gid://shopify/Metaobject/935031046475",
+    "gid://shopify/Metaobject/2034672107910": "gid://shopify/Metaobject/935031079243",
+    "gid://shopify/Metaobject/2034672173446": "gid://shopify/Metaobject/935031144779",
+    "gid://shopify/Metaobject/2034672206214": "gid://shopify/Metaobject/935031177547",
+    "gid://shopify/Metaobject/2034672238982": "gid://shopify/Metaobject/935031243083",
+    "gid://shopify/Metaobject/2034672271750": "gid://shopify/Metaobject/935031275851",
+    "gid://shopify/Metaobject/2034672304518": "gid://shopify/Metaobject/935031374155",
+    "gid://shopify/Metaobject/2034672337286": "gid://shopify/Metaobject/935031406923",
+    "gid://shopify/Metaobject/2034672402822": "gid://shopify/Metaobject/935031537995",
+    "gid://shopify/Metaobject/2034672435590": "gid://shopify/Metaobject/935031570763"
+  },
+  "products": {
+    "gid://shopify/Product/16766400070022": {
+      "id": "gid://shopify/Product/16399974826315",
+      "handle": "3-day-desert-tour-marrakech-merzouga"
+    },
+    "gid://shopify/Product/16766401249670": {
+      "id": "gid://shopify/Product/16399975186763",
+      "handle": "3-day-desert-tour-from-marrakech-to-fes"
+    },
+    "gid://shopify/Product/16766401315206": {
+      "id": "gid://shopify/Product/16399975612747",
+      "handle": "4-day-morocco-desert-tour-from-marrakech"
+    },
+    "gid://shopify/Product/16766401544582": {
+      "id": "gid://shopify/Product/16399975907659",
+      "handle": "agafay-desert-dinner-and-camel-ride"
+    },
+    "gid://shopify/Product/16766401839494": {
+      "id": "gid://shopify/Product/16399976169803",
+      "handle": "agafay-desert-experience-with-lunch-at-the-luxury-camp"
+    },
+    "gid://shopify/Product/16766402298246": {
+      "id": "gid://shopify/Product/16399976399179",
+      "handle": "ait-benhaddou-and-ouarzazate-day-trip-from-marrakech"
+    },
+    "gid://shopify/Product/16766402429318": {
+      "id": "gid://shopify/Product/16399976595787",
+      "handle": "atlas-mountains-and-three-valleys-day-trip"
+    },
+    "gid://shopify/Product/16766403051910": {
+      "id": "gid://shopify/Product/16399976792395",
+      "handle": "camel-ride-through-the-marrakech-palm-grove"
+    },
+    "gid://shopify/Product/16766403150214": {
+      "id": "gid://shopify/Product/16399977087307",
+      "handle": "chefchaouen-private-6-days-tour-from-marrakech-via-merzouga-and-fes"
+    },
+    "gid://shopify/Product/16766403379590": {
+      "id": "gid://shopify/Product/16399977349451",
+      "handle": "day-trip-from-marrakech-to-ait-ben-haddou-and-ouarzazate"
+    },
+    "gid://shopify/Product/16766403772806": {
+      "id": "gid://shopify/Product/16399977578827",
+      "handle": "essaouira-mogador-full-day-trip-from-marrakech"
+    },
+    "gid://shopify/Product/16766403903878": {
+      "id": "gid://shopify/Product/16399977906507",
+      "handle": "fes-to-marrakech-3-day-desert-tour-via-merzouga"
+    },
+    "gid://shopify/Product/16766403969414": {
+      "id": "gid://shopify/Product/16399978168651",
+      "handle": "guided-quad-biking-tour-in-agafay-desert"
+    },
+    "gid://shopify/Product/16766404002182": {
+      "id": "gid://shopify/Product/16399978463563",
+      "handle": "marrakech-private-tour-with-a-local-guide"
+    },
+    "gid://shopify/Product/16766404067718": {
+      "id": "gid://shopify/Product/16399978594635",
+      "handle": "marrakech-to-erg-chigaga-4-days-desert-tour"
+    },
+    "gid://shopify/Product/16766404886918": {
+      "id": "gid://shopify/Product/16399978758475",
+      "handle": "marrakech-to-zagora-2-days-desert-tour"
+    },
+    "gid://shopify/Product/16766404985222": {
+      "id": "gid://shopify/Product/16399978955083",
+      "handle": "ourika-valley-day-trip-from-marrakech"
+    },
+    "gid://shopify/Product/16766405542278": {
+      "id": "gid://shopify/Product/16399979151691",
+      "handle": "private-3-day-desert-trip-from-marrakech-to-merzouga"
+    },
+    "gid://shopify/Product/16766405869958": {
+      "id": "gid://shopify/Product/16399979413835",
+      "handle": "private-day-trip-from-marrakech-to-ouzoud-waterfalls"
+    },
+    "gid://shopify/Product/16766405968262": {
+      "id": "gid://shopify/Product/16399979675979",
+      "handle": "quad-bike-tour-in-marrakech-palmeraie"
+    },
+    "gid://shopify/Product/16766406099334": {
+      "id": "gid://shopify/Product/16399979905355",
+      "handle": "shared-2-days-desert-tour-to-zagora-from-marrakech"
+    },
+    "gid://shopify/Product/16766406132102": {
+      "id": "gid://shopify/Product/16399980101963",
+      "handle": "shared-3-days-fez-to-marrakech-desert-tour"
+    },
+    "gid://shopify/Product/16766406197638": {
+      "id": "gid://shopify/Product/16399980396875",
+      "handle": "shared-3-days-marrakech-to-fes-desert-tour"
+    },
+    "gid://shopify/Product/16766406230406": {
+      "id": "gid://shopify/Product/16399980593483",
+      "handle": "shared-day-trip-from-marrakech-to-essaouira"
+    },
+    "gid://shopify/Product/16766406328710": {
+      "id": "gid://shopify/Product/16399980790091",
+      "handle": "sunset-camel-ride-in-agafay-desert-from-marrakech"
+    },
+    "gid://shopify/Product/16766406394246": {
+      "id": "gid://shopify/Product/16399980986699",
+      "handle": "shared-day-trip-to-ourika-valley-from-marrakech"
+    },
+    "gid://shopify/Product/16766406427014": {
+      "id": "gid://shopify/Product/16399981216075",
+      "handle": "shared-day-trip-to-ouzoud-waterfalls-from-marrakech"
+    }
+  },
+  "collections": {
+    "gid://shopify/Collection/759772250502": {
+      "id": "gid://shopify/Collection/715617173835",
+      "handle": "private-morocco-desert-trips-from-marrakech-and-fez"
+    },
+    "gid://shopify/Collection/759772283270": {
+      "id": "gid://shopify/Collection/715617206603",
+      "handle": "morocco-desert-tours-from-marrakech-and-fez"
+    },
+    "gid://shopify/Collection/759772316038": {
+      "id": "gid://shopify/Collection/715617239371",
+      "handle": "shared-marrakech-desert-trips"
+    },
+    "gid://shopify/Collection/759772348806": {
+      "id": "gid://shopify/Collection/715617272139",
+      "handle": "activities-in-marrakech"
+    },
+    "gid://shopify/Collection/759772381574": {
+      "id": "gid://shopify/Collection/715617304907",
+      "handle": "private-marrakech-day-trips"
+    },
+    "gid://shopify/Collection/759772414342": {
+      "id": "gid://shopify/Collection/715617337675",
+      "handle": "shared-marrakech-day-trips"
+    },
+    "gid://shopify/Collection/759772479878": {
+      "id": "gid://shopify/Collection/715617370443",
+      "handle": "top-morocco-desert-trips"
+    },
+    "gid://shopify/Collection/759896342918": {
+      "id": "gid://shopify/Collection/715617403211",
+      "handle": "journeys"
+    },
+    "gid://shopify/Collection/759896375686": {
+      "id": "gid://shopify/Collection/715617435979",
+      "handle": "destinations"
+    },
+    "gid://shopify/Collection/759896408454": {
+      "id": "gid://shopify/Collection/715617501515",
+      "handle": "experiences"
+    },
+    "gid://shopify/Collection/759896441222": {
+      "id": "gid://shopify/Collection/715617534283",
+      "handle": "desert"
+    },
+    "gid://shopify/Collection/759896473990": {
+      "id": "gid://shopify/Collection/715617567051",
+      "handle": "coast"
+    }
+  },
+  "pages": {
+    "gid://shopify/Page/733497852294": {
+      "id": "gid://shopify/Page/726613524811",
+      "handle": "day-trips-from-marrakech"
+    },
+    "gid://shopify/Page/733497885062": {
+      "id": "gid://shopify/Page/726613557579",
+      "handle": "faq"
+    },
+    "gid://shopify/Page/733497917830": {
+      "id": "gid://shopify/Page/726613590347",
+      "handle": "things-to-do-in-marrakech"
+    },
+    "gid://shopify/Page/733497950598": {
+      "id": "gid://shopify/Page/726613655883",
+      "handle": "morocco-desert-trips"
+    },
+    "gid://shopify/Page/733497983366": {
+      "id": "gid://shopify/Page/726613688651",
+      "handle": "what-are-the-necessary-documents-and-requirements-for-a-trip-to-morocco"
+    },
+    "gid://shopify/Page/733498016134": {
+      "id": "gid://shopify/Page/726613754187",
+      "handle": "what-to-pack-for-your-desert-trip"
+    }
+  }
+}

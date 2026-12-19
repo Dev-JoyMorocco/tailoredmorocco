@@ -60,12 +60,27 @@ export function Aside({
       role="dialog"
       aria-labelledby={id}
     >
-      <button className="close-outside" onClick={close} />
+      <button
+        type="button"
+        className="close-outside"
+        onClick={close}
+        aria-label="Close"
+        tabIndex={-1}
+      />
       <aside>
         <header>
-          <h3 id={id}>{heading}</h3>
-          <button className="close reset" onClick={close} aria-label="Close">
-            &times;
+          <h2 id={id} className="label text-on-surface">
+            {heading}
+          </h2>
+          <button
+            type="button"
+            className="flex h-10 w-10 items-center justify-center text-on-surface transition-colors hover:text-secondary"
+            onClick={close}
+            aria-label="Close"
+          >
+            <span aria-hidden="true" className="icon text-2xl">
+              close
+            </span>
           </button>
         </header>
         <main>{children}</main>

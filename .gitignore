@@ -7,3 +7,9 @@ node_modules
 .env
 .shopify
 .react-router
+
+# Raw source-store export (may hold customer review data): never commit
+/shopify-config/export/
+
+# TypeScript incremental build cache
+tsconfig.tsbuildinfo
