@@ -1,0 +1,75 @@
+{
+  "store": "tailoredmorocco-1uruhdke.myshopify.com",
+  "at": "2026-12-19T22:08:22.675Z",
+  "menus": [
+    {
+      "id": "gid://shopify/Menu/361580003659",
+      "handle": "main-menu",
+      "title": "Main menu",
+      "items": [
+        {
+          "title": "Home",
+          "type": "FRONTPAGE",
+          "url": "/",
+          "resourceId": null,
+          "tags": [],
+          "items": []
+        },
+        {
+          "title": "Catalog",
+          "type": "CATALOG",
+          "url": "/collections/all",
+          "resourceId": null,
+          "tags": [],
+          "items": []
+        },
+        {
+          "title": "Contact",
+          "type": "PAGE",
+          "url": "/pages/contact",
+          "resourceId": "gid://shopify/Page/725225931083",
+          "tags": [],
+          "items": []
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Menu/361580036427",
+      "handle": "footer",
+      "title": "Footer menu",
+      "items": [
+        {
+          "title": "Search",
+          "type": "SEARCH",
+          "url": "/search",
+          "resourceId": null,
+          "tags": [],
+          "items": []
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/Menu/361580069195",
+      "handle": "customer-account-main-menu",
+      "title": "Customer account main menu",
+      "items": [
+        {
+          "title": "Orders",
+          "type": "CUSTOMER_ACCOUNT_PAGE",
+          "url": "https://shopify.com/111031320907/account/orders",
+          "resourceId": "gid://shopify/CustomerAccountPage/278688661835",
+          "tags": [],
+          "items": []
+        },
+        {
+          "title": "Profile",
+          "type": "CUSTOMER_ACCOUNT_PAGE",
+          "url": "https://shopify.com/111031320907/account/profile",
+          "resourceId": "gid://shopify/CustomerAccountPage/278688694603",
+          "tags": [],
+          "items": []
+        }
+      ]
+    }
+  ]
+}

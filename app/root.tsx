@@ -13,9 +13,21 @@ import {
 import type {Route} from './+types/root';
 import favicon from '~/assets/favicon.svg';
 import {FOOTER_QUERY, HEADER_QUERY} from '~/lib/fragments';
-import resetStyles from '~/styles/reset.css?url';
 import appStyles from '~/styles/app.css?url';
+import tailwindCss from './styles/tailwind.css?url';
 import {PageLayout} from './components/PageLayout';
+import {ICON_NAMES} from './components/editorial/Icon';
+import {ErrorPage} from './components/editorial/ErrorPage';
+import {BRAND_NAME, BRAND_TAGLINE} from './lib/site';
+
+/** Google Fonts: Noto Serif + Inter, and only the icons the site uses. */
+const FONTS_URL =
+  'https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Serif:ital,wght@0,400;0,700;1,400&display=swap';
+const ICONS_URL = `https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,300,0..1,0&icon_names=${[...ICON_NAMES].sort().join(',')}&display=block`;
+
+export const meta: Route.MetaFunction = () => [
+  {title: `${BRAND_NAME} | ${BRAND_TAGLINE}`},
+];
 
 export type RootLoader = typeof loader;
 
@@ -61,6 +73,14 @@ export function links() {
       rel: 'preconnect',
       href: 'https://shop.app',
     },
+    {rel: 'preconnect', href: 'https://fonts.googleapis.com'},
+    {
+      rel: 'preconnect',
+      href: 'https://fonts.gstatic.com',
+      crossOrigin: 'anonymous',
+    },
+    {rel: 'stylesheet', href: FONTS_URL},
+    {rel: 'stylesheet', href: ICONS_URL},
     {rel: 'icon', type: 'image/svg+xml', href: favicon},
   ];
 }
@@ -149,7 +169,7 @@ export function Layout({children}: {children?: React.ReactNode}) {
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width,initial-scale=1" />
-        <link rel="stylesheet" href={resetStyles}></link>
+        <link rel="stylesheet" href={tailwindCss}></link>
         <link rel="stylesheet" href={appStyles}></link>
         <Meta />
         <Links />
@@ -195,15 +215,18 @@ export function ErrorBoundary() {
     errorMessage = error.message;
   }
 
+  // Keep the header and footer when the root data loaded (e.g. a 404 from a
+  // product or collection route).
+  const data = useRouteLoaderData<RootLoader>('root');
+  const page = <ErrorPage status={errorStatus} message={errorMessage} />;
+  if (!data) return page;
   return (
-    <div className="route-error">
-      <h1>Oops</h1>
-      <h2>{errorStatus}</h2>
-      {errorMessage && (
-        <fieldset>
-          <pre>{errorMessage}</pre>
-        </fieldset>
-      )}
-    </div>
+    <Analytics.Provider
+      cart={data.cart}
+      shop={data.shop}
+      consent={data.consent}
+    >
+      <PageLayout {...data}>{page}</PageLayout>
+    </Analytics.Provider>
   );
 }

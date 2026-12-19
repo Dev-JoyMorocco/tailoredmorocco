@@ -1,0 +1,13 @@
+{
+  "collections": {
+    "marrakech": "gid://shopify/Collection/715653218635",
+    "fez": "gid://shopify/Collection/715653251403",
+    "chefchaouen": "gid://shopify/Collection/715653284171"
+  },
+  "published": {
+    "mountains": "gid://shopify/Publication/393000386891",
+    "marrakech": "gid://shopify/Publication/393000386891",
+    "fez": "gid://shopify/Publication/393000386891",
+    "chefchaouen": "gid://shopify/Publication/393000386891"
+  }
+}

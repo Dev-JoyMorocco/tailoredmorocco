@@ -1,3 +1,8 @@
+/*
+ * Hydrogen skeleton styles (aside drawer, predictive search, mock.shop
+ * notice), kept in the `components` layer so Tailwind utilities always win.
+ */
+@layer components {
 :root {
   --aside-width: 400px;
   --cart-aside-summary-height-with-discount: 300px;
@@ -8,9 +13,6 @@
   --color-light: #fff;
 }
 
-img {
-  border-radius: 4px;
-}
 
 /*
 * --------------------------------------------------
@@ -85,8 +87,10 @@ img {
 }
 
 aside {
-  background: var(--color-light);
-  box-shadow: 0 0 50px rgba(0, 0, 0, 0.3);
+  background: var(--color-surface);
+  box-shadow: 0 24px 64px rgb(28 28 25 / 0.12);
+  display: flex;
+  flex-direction: column;
   height: 100vh;
   width: min(var(--aside-width), 100vw);
   position: fixed;
@@ -97,11 +101,11 @@ aside {
 
 aside header {
   align-items: center;
-  border-bottom: 1px solid var(--color-dark);
+  border-bottom: 1px solid var(--color-outline-variant);
   display: flex;
-  height: var(--header-height);
+  height: var(--spacing-header);
   justify-content: space-between;
-  padding: 0 20px;
+  padding: 0 1.5rem;
 }
 
 aside header h3 {
@@ -126,7 +130,9 @@ aside header h2 {
 }
 
 aside main {
-  margin: 1rem;
+  flex: 1;
+  overflow-y: auto;
+  padding: 1.5rem;
 }
 
 aside p {
@@ -165,7 +171,7 @@ aside li {
   transition: opacity 400ms ease-in-out;
   transition: opacity 400ms;
   visibility: hidden;
-  z-index: 10;
+  z-index: 60; /* above the fixed header (z-50) */
 }
 
 .overlay .close-outside {
@@ -642,4 +648,6 @@ button.reset:hover:not(:has(> *)) {
   display: flex;
   gap: 0.75rem;
   flex-wrap: wrap;
+}
+
 }

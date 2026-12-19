@@ -243,5 +243,11 @@ export default [
     rules: {
       'react-hooks/rules-of-hooks': 'off',
     },
+  },  {
+    // Command-line store scripts: printing progress is their output.
+    files: ['shopify-config/**/*.mjs'],
+    rules: {
+      'no-console': 'off',
+    },
   },
 ];

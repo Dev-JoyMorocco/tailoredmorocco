@@ -47,6 +47,9 @@ export const CART_QUERY_FRAGMENT = `#graphql
           title
           id
           vendor
+          duration: metafield(namespace: "details", key: "duration") {
+            value
+          }
         }
         selectedOptions {
           name
