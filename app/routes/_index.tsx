@@ -22,8 +22,10 @@ export const meta: Route.MetaFunction = () => [
 
 /**
  * Homepage (Stitch "MOUKALA | Private Morocco Journeys").
- * "Curated Journeys" shows the three journey collections by handle; while
- * they don't exist, it shows the store's first three collections instead.
+ * "Curated Journeys" shows the design's three journey cards. Each uses its own
+ * Shopify collection when that exists; otherwise the card keeps the design
+ * title, copy and photo and links to the closest existing collection
+ * (journeys, desert, coast).
  * The screen's guest testimonial is left out (sample review).
  */
 export async function loader({context}: Route.LoaderArgs) {
@@ -36,31 +38,66 @@ export async function loader({context}: Route.LoaderArgs) {
     },
     cache: storefront.CacheLong(),
   });
-  const named = [data.imperial, data.sahara, data.atlantic].filter(
-    (c): c is HomeCollectionFragment => Boolean(c),
-  );
-  return {journeys: named.length ? named : data.fallback.nodes};
+  const journeys: JourneyCard[] = JOURNEY_CARDS.map((card) => {
+    const own = data[card.key];
+    if (own) {
+      return {
+        id: own.id,
+        handle: own.handle,
+        title: own.title,
+        description: own.description || card.description,
+        image: own.image ?? null,
+        fallbackImage: card.image,
+      };
+    }
+    return {
+      id: card.key,
+      handle: card.linkTo,
+      title: card.title,
+      description: card.description,
+      image: null,
+      fallbackImage: card.image,
+    };
+  });
+  return {journeys};
 }
 
-/** Design copy and photo for each journey card, used when Shopify has none. */
-const JOURNEY_FALLBACKS: Record<string, {image: string; description: string}> =
+type JourneyCard = {
+  id: string;
+  handle: string;
+  title: string;
+  description: string;
+  image: HomeCollectionFragment['image'];
+  fallbackImage: string;
+};
+
+/** The design's journey cards: exact Stitch title, copy and photo. */
+const JOURNEY_CARDS = [
   {
-    [COLLECTIONS.imperialCities]: {
-      image: IMAGES.journeyImperial,
-      description:
-        "A journey through Morocco's storied history, exploring the cultural depth of Fez, Marrakech, and beyond.",
-    },
-    [COLLECTIONS.saharaEscape]: {
-      image: IMAGES.journeySahara,
-      description:
-        'Infinite horizons and starlit nights. Find profound silence in the heart of the golden Erg Chebbi dunes.',
-    },
-    [COLLECTIONS.atlanticCoast]: {
-      image: IMAGES.journeyAtlantic,
-      description:
-        'Serene retreats where the desert meets the sea. Discover the bohemian charm of Essaouira and hidden coves.',
-    },
-  };
+    key: 'imperial',
+    title: 'Imperial Cities',
+    linkTo: COLLECTIONS.journeys,
+    image: IMAGES.journeyImperial,
+    description:
+      "A journey through Morocco's storied history, exploring the cultural depth of Fez, Marrakech, and beyond.",
+  },
+  {
+    key: 'sahara',
+    title: 'Sahara Escape',
+    linkTo: COLLECTIONS.desert,
+    image: IMAGES.journeySahara,
+    description:
+      'Infinite horizons and starlit nights. Find profound silence in the heart of the golden Erg Chebbi dunes.',
+  },
+  {
+    key: 'atlantic',
+    title: 'Atlantic Coast Journey',
+    linkTo: COLLECTIONS.coast,
+    image: IMAGES.journeyAtlantic,
+    description:
+      'Serene retreats where the desert meets the sea. Discover the bohemian charm of Essaouira and hidden coves.',
+  },
+] as const;
 
 export default function Homepage({loaderData}: Route.ComponentProps) {
   return (
@@ -156,7 +193,7 @@ function Intro() {
   );
 }
 
-function Journeys({journeys}: {journeys: HomeCollectionFragment[]}) {
+function Journeys({journeys}: {journeys: JourneyCard[]}) {
   if (!journeys.length) return null;
   return (
     <section id="journeys" className="scroll-mt-header bg-surface-container-low py-32">
@@ -167,8 +204,7 @@ function Journeys({journeys}: {journeys: HomeCollectionFragment[]}) {
         </div>
         <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
           {journeys.map((collection) => {
-            const fallback = JOURNEY_FALLBACKS[collection.handle];
-            const description = collection.description || fallback?.description;
+            const description = collection.description;
             return (
               <Link
                 key={collection.id}
@@ -184,15 +220,13 @@ function Journeys({journeys}: {journeys: HomeCollectionFragment[]}) {
                       sizes="(min-width: 768px) 33vw, 100vw"
                       className="h-full w-full scale-110 object-cover grayscale transition-all duration-700 group-hover:scale-100 group-hover:grayscale-0"
                     />
-                  ) : fallback ? (
+                  ) : (
                     <img
-                      src={fallback.image}
+                      src={collection.fallbackImage}
                       alt=""
                       loading="lazy"
                       className="h-full w-full scale-110 object-cover grayscale transition-all duration-700 group-hover:scale-100 group-hover:grayscale-0"
                     />
-                  ) : (
-                    <div className="h-full w-full bg-surface-container" />
                   )}
                 </div>
                 <h3 className="mb-3 font-headline text-2xl">{collection.title}</h3>
@@ -411,11 +445,6 @@ const HOME_QUERY = `#graphql
     }
     atlantic: collection(handle: $atlantic) {
       ...HomeCollection
-    }
-    fallback: collections(first: 3, sortKey: UPDATED_AT, reverse: true) {
-      nodes {
-        ...HomeCollection
-      }
     }
   }
 ` as const;

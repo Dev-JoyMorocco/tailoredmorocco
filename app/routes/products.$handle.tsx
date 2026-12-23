@@ -17,6 +17,7 @@ import {BRAND_NAME, IMAGES, ROUTES} from '~/lib/site';
 import {
   dayNumber,
   journeyFacts,
+  htmlOutsideLists,
   parseHtmlList,
   parseItinerary,
   type JourneyDay,
@@ -122,6 +123,8 @@ export default function Product({loaderData}: Route.ComponentProps) {
   const itinerary = parseItinerary(product.itinerary?.value);
   const included = parseHtmlList(product.included?.value);
   const notIncluded = parseHtmlList(product.notIncluded?.value);
+  const includedNote = htmlOutsideLists(product.included?.value);
+  const notIncludedNote = htmlOutsideLists(product.notIncluded?.value);
   const faqProfile = product.faqs?.reference;
   const faqs =
     faqProfile?.display?.value === 'false'
@@ -237,11 +240,17 @@ export default function Product({loaderData}: Route.ComponentProps) {
                   <IncludedList
                     title="Included in Your Journey"
                     items={included}
+                    note={includedNote}
                     icon="check"
                   />
                 )}
                 {notIncluded.length > 0 && (
-                  <IncludedList title="Not Included" items={notIncluded} icon="close" />
+                  <IncludedList
+                    title="Not Included"
+                    items={notIncluded}
+                    note={notIncludedNote}
+                    icon="close"
+                  />
                 )}
               </div>
             </div>
@@ -378,10 +387,13 @@ function Itinerary({days}: {days: JourneyDay[]}) {
 function IncludedList({
   title,
   items,
+  note,
   icon,
 }: {
   title: string;
   items: string[];
+  /** Text written around the list in the metafield (e.g. a closing line). */
+  note?: string;
   icon: 'check' | 'close';
 }) {
   return (
@@ -404,6 +416,12 @@ function IncludedList({
           </li>
         ))}
       </ul>
+      {note && (
+        <div
+          className="prose-editorial mt-6 font-body text-on-surface-variant italic"
+          dangerouslySetInnerHTML={{__html: note}}
+        />
+      )}
     </div>
   );
 }

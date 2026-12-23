@@ -32,6 +32,8 @@ export default [
       '**/*.generated.d.ts',
       '**/.react-router/',
       '**/packages/hydrogen/dist/',
+      // Node QA scripts (run with node, outside the app's TS project).
+      'scripts/',
     ],
   },
   ...fixupConfigRules(

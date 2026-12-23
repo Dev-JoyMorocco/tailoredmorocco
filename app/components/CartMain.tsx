@@ -176,12 +176,14 @@ function CartLineItem({line, layout}: {line: CartLine; layout: CartLayout}) {
   const {merchandise} = line;
   const {product} = merchandise;
   const attr = (key: string) =>
-    line.attributes.find((a) => a.key === key)?.value ?? '';
+    line.attributes?.find((a) => a.key === key)?.value ?? '';
   const month = attr(ATTR_MONTH);
   const guest = attr(ATTR_GUEST);
-  const options = merchandise.selectedOptions.filter(
+  const options = (merchandise.selectedOptions ?? []).filter(
     (o) => o.value !== 'Default Title',
   );
+  // Optimistic lines (useOptimisticCart, while LinesAdd is pending) only carry
+  // `merchandise`: no cost or attributes yet, so every read below is guarded.
   // "Edit" opens the journey with this line's choices and `?edit=`, so the
   // booking form updates this line instead of adding a new one.
   const params = new URLSearchParams(
@@ -210,16 +212,20 @@ function CartLineItem({line, layout}: {line: CartLine; layout: CartLayout}) {
 
   const actions = (
     <div className="flex items-center gap-6">
-      <Link
-        to={editUrl}
-        onClick={close}
-        prefetch="intent"
-        className="link-underline text-[11px]"
-      >
-        Edit
-      </Link>
+      {/* An optimistic line (still being saved) has a temporary id: no Edit yet. */}
+      {!busy && (
+        <Link
+          to={editUrl}
+          onClick={close}
+          prefetch="intent"
+          className="link-underline text-[11px]"
+        >
+          Edit
+        </Link>
+      )}
       <span className="font-headline text-lg text-on-surface">
-        {formatPrice(line.cost.totalAmount)}
+        {/* Optimistic lines have no cost yet: show the variant (group) price. */}
+        {formatPrice(line.cost?.totalAmount ?? merchandise.price)}
       </span>
     </div>
   );

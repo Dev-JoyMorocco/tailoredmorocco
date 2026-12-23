@@ -59,6 +59,17 @@ export function parseHtmlList(html?: string | null): string[] {
 }
 
 /**
+ * HTML around the list (e.g. a closing "<p>And most importantly, Excellent
+ * Service</p>" after the <ul>), or '' when there is no text outside it.
+ * Shown under the list so no text is lost.
+ */
+export function htmlOutsideLists(html?: string | null): string {
+  if (!html) return '';
+  const rest = html.replace(/<(ul|ol)\b[^>]*>[\s\S]*?<\/\1>/gi, '').trim();
+  return stripTags(rest) ? rest : '';
+}
+
+/**
  * Parse `description.Itinerary`. Each day is:
  *   <li><h3><small class="daystag">Day 1</small> Title</h3>
  *   <div class="tourduration">Approx. 6 hours</div> <p>…</p></li>

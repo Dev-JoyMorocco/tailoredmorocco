@@ -115,7 +115,7 @@ export default function About() {
             <p className="mb-4 font-label text-[11px] tracking-[0.4em] text-secondary uppercase">
               Lineage
             </p>
-            <h2 className="mb-8 font-headline text-headline-md text-primary">Brand Heritage</h2>
+            <h2 className="mb-8 font-headline text-xl text-primary">Brand Heritage</h2>
             <div className="space-y-6 font-body text-[15px] leading-relaxed text-on-surface-variant">
               <p>
                 Rooted in centuries of nomadic tradition and architectural

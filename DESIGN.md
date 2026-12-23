@@ -81,6 +81,12 @@ there if you want to fix it.
   button that jumps to the form.
 - Header: added a cart icon and a mobile menu button; the six links show from 1024px up.
 - Footer copyright year is the current year instead of "2024".
+- Homepage "Curated Journeys": the three design cards (Imperial Cities, Sahara Escape, Atlantic
+  Coast Journey) keep the Stitch title, copy and photo, and link to `journeys`, `desert` and
+  `coast` until collections with the handles `imperial-cities`, `sahara-escape` and
+  `atlantic-coast` exist (then those are used).
+- Footer: every page uses the homepage screen's footer. The About, Contact, Collection and
+  Product screens each draw a slightly different footer (other column names and taglines).
 
 ## Data model (provisional — check against the target store)
 

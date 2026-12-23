@@ -98,7 +98,7 @@ function FooterLayout({
       </div>
       <div className="container-page mt-24">
         <div className="flex flex-col items-center justify-between gap-4 border-t border-stone-300 pt-8 md:flex-row">
-          <span className="font-label text-[10px] tracking-[0.2em] text-stone-500">
+          <span className="font-label text-[10px] tracking-[0.2em] text-stone-500 uppercase">
             © {year} {BRAND_NAME} {BRAND_TAGLINE.toUpperCase()}. ALL RIGHTS
             RESERVED.
           </span>
