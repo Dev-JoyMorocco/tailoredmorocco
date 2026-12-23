@@ -456,21 +456,6 @@ export type HomeCollectionsQuery = {
       >;
     }
   >;
-  fallback: {
-    nodes: Array<
-      Pick<
-        StorefrontAPI.Collection,
-        'id' | 'title' | 'handle' | 'description'
-      > & {
-        image?: StorefrontAPI.Maybe<
-          Pick<
-            StorefrontAPI.Image,
-            'id' | 'url' | 'altText' | 'width' | 'height'
-          >
-        >;
-      }
-    >;
-  };
 };
 
 export type ArticleQueryVariables = StorefrontAPI.Exact<{
@@ -1412,7 +1397,7 @@ interface GeneratedQueryTypes {
     return: FooterQuery;
     variables: FooterQueryVariables;
   };
-  '#graphql\n  fragment HomeCollection on Collection {\n    id\n    title\n    handle\n    description\n    image {\n      id\n      url\n      altText\n      width\n      height\n    }\n  }\n  query HomeCollections(\n    $country: CountryCode\n    $language: LanguageCode\n    $imperial: String!\n    $sahara: String!\n    $atlantic: String!\n  ) @inContext(country: $country, language: $language) {\n    imperial: collection(handle: $imperial) {\n      ...HomeCollection\n    }\n    sahara: collection(handle: $sahara) {\n      ...HomeCollection\n    }\n    atlantic: collection(handle: $atlantic) {\n      ...HomeCollection\n    }\n    fallback: collections(first: 3, sortKey: UPDATED_AT, reverse: true) {\n      nodes {\n        ...HomeCollection\n      }\n    }\n  }\n': {
+  '#graphql\n  fragment HomeCollection on Collection {\n    id\n    title\n    handle\n    description\n    image {\n      id\n      url\n      altText\n      width\n      height\n    }\n  }\n  query HomeCollections(\n    $country: CountryCode\n    $language: LanguageCode\n    $imperial: String!\n    $sahara: String!\n    $atlantic: String!\n  ) @inContext(country: $country, language: $language) {\n    imperial: collection(handle: $imperial) {\n      ...HomeCollection\n    }\n    sahara: collection(handle: $sahara) {\n      ...HomeCollection\n    }\n    atlantic: collection(handle: $atlantic) {\n      ...HomeCollection\n    }\n  }\n': {
     return: HomeCollectionsQuery;
     variables: HomeCollectionsQueryVariables;
   };
